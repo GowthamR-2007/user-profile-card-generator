@@ -2,6 +2,10 @@
 const profileForm = document.getElementById("profileForm");
 const result = document.getElementById("result");
 
+// LIVE BACKEND API URL
+const API_URL = "https://user-profile-card-generator-bwya.onrender.com/api/profile";
+
+
 // Form Submit Event
 profileForm.addEventListener("submit", async function (event) {
 
@@ -12,27 +16,28 @@ profileForm.addEventListener("submit", async function (event) {
     const bio = document.getElementById("bio").value.trim();
     const imageUrl = document.getElementById("imageUrl").value.trim();
 
-    // STEP 5.1: Input Validation
+    // STEP 1: Input Validation
     if (!name || !bio || !imageUrl) {
         result.textContent = "Please fill all fields!";
-        result.style.color = "red";
+        result.style.color = "#ff6b6b";
         return;
     }
 
-    // STEP 5.2: Image URL Format Validation
-    let validImageUrl;
-
+    // STEP 2: Image URL Format Validation
     try {
-        validImageUrl = new URL(imageUrl);
+
+        const validImageUrl = new URL(imageUrl);
 
         if (!["http:", "https:"].includes(validImageUrl.protocol)) {
             throw new Error("Invalid URL");
         }
 
     } catch (error) {
+
         result.textContent = "Please enter a valid image URL!";
-        result.style.color = "red";
+        result.style.color = "#ff6b6b";
         return;
+
     }
 
     // Prepare Profile Data
@@ -42,29 +47,28 @@ profileForm.addEventListener("submit", async function (event) {
         imageUrl: imageUrl
     };
 
-    // STEP 5.3: Loading & Error Messages
+    // STEP 3: Loading State
     const button = profileForm.querySelector("button");
 
     button.disabled = true;
     button.textContent = "Generating...";
 
-    // Clear Previous Messages
-    result.textContent = "";
-    result.style.color = "black";
+    result.replaceChildren();
 
     try {
 
-        // Send POST Request to Backend
-        const response = await fetch(
-            "http://localhost:5000/api/profile",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(profileData)
-            }
-        );
+        // Send POST Request to LIVE Backend
+        const response = await fetch(API_URL, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(profileData)
+
+        });
 
         const data = await response.json();
 
@@ -84,9 +88,9 @@ profileForm.addEventListener("submit", async function (event) {
 
         // Display Error Message
         result.textContent = "Error: " + error.message;
-        result.style.color = "red";
+        result.style.color = "#ff6b6b";
 
-        console.error("Error:", error);
+        console.error("Backend Error:", error);
 
     } finally {
 
@@ -99,7 +103,7 @@ profileForm.addEventListener("submit", async function (event) {
 });
 
 
-// Display Profile Card
+// STEP 4: Display Profile Card
 function displayProfile(profile) {
 
     // Clear Previous Result
@@ -112,7 +116,6 @@ function displayProfile(profile) {
     // Create Profile Image
     const image = document.createElement("img");
 
-    image.src = profile.imageUrl;
     image.alt = profile.name + "'s profile";
     image.className = "profile-image";
 
@@ -124,6 +127,8 @@ function displayProfile(profile) {
         image.src = "https://placehold.co/150x150?text=No+Image";
 
     };
+
+    image.src = profile.imageUrl;
 
     // Create Name
     const heading = document.createElement("h2");
