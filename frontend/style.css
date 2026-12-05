@@ -1,0 +1,372 @@
+
+/* =================================
+   USER PROFILE CARD GENERATOR
+   PREMIUM BLACK & GOLD THEME
+================================= */
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Color Variables */
+:root {
+    --gold: #D4AF37;
+    --light-gold: #F5D76E;
+    --dark-gold: #A67C00;
+    --black: #080808;
+    --dark-card: #141414;
+    --input-bg: #1C1C1C;
+    --text-white: #F5F5F5;
+    --text-gray: #A5A5A5;
+}
+
+/* Body Background */
+body {
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(212, 175, 55, 0.10),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            rgba(212, 175, 55, 0.07),
+            transparent 35%
+        ),
+        var(--black);
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 35px 20px;
+    color: var(--text-white);
+}
+
+/* Main Container */
+.container {
+    background: linear-gradient(
+        145deg,
+        #191919,
+        #101010
+    );
+
+    width: 100%;
+    max-width: 520px;
+
+    padding: 40px;
+
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 20px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.6),
+        0 0 30px rgba(212, 175, 55, 0.07);
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Gold Top Border */
+.container::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        var(--light-gold),
+        var(--gold),
+        transparent
+    );
+}
+
+/* Main Heading */
+h1 {
+    text-align: center;
+
+    font-size: 28px;
+    font-weight: 700;
+
+    color: var(--light-gold);
+
+    margin-bottom: 12px;
+
+    letter-spacing: 0.5px;
+}
+
+/* Subtitle */
+.subtitle {
+    text-align: center;
+
+    color: var(--text-gray);
+
+    font-size: 13px;
+    font-weight: 400;
+
+    margin-bottom: 35px;
+}
+
+/* Form Labels */
+label {
+    display: block;
+
+    color: var(--light-gold);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    margin-bottom: 9px;
+}
+
+/* Input Fields */
+input,
+textarea {
+    width: 100%;
+
+    padding: 14px 16px;
+
+    margin-bottom: 23px;
+
+    background: var(--input-bg);
+
+    border: 1px solid #363636;
+    border-radius: 10px;
+
+    color: var(--text-white);
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+
+    outline: none;
+
+    transition: all 0.3s ease;
+}
+
+/* Placeholder */
+input::placeholder,
+textarea::placeholder {
+    color: #777;
+}
+
+/* Input Focus */
+input:focus,
+textarea:focus {
+    border-color: var(--gold);
+
+    box-shadow:
+        0 0 0 3px rgba(212, 175, 55, 0.12);
+}
+
+/* Textarea */
+textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+/* Generate Button */
+button {
+    width: 100%;
+
+    padding: 15px;
+
+    background: linear-gradient(
+        135deg,
+        #A67C00,
+        #D4AF37,
+        #F5D76E
+    );
+
+    color: #111;
+
+    border: none;
+    border-radius: 10px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    box-shadow:
+        0 5px 20px rgba(212, 175, 55, 0.2);
+}
+
+/* Button Hover */
+button:hover:not(:disabled) {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 28px rgba(212, 175, 55, 0.35);
+
+    background: linear-gradient(
+        135deg,
+        #D4AF37,
+        #FFE58A
+    );
+}
+
+/* Disabled Button */
+button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Result Section */
+#result {
+    margin-top: 30px;
+    color: var(--text-white);
+}
+
+/* Profile Card */
+.profile-card {
+    background: linear-gradient(
+        145deg,
+        #202020,
+        #111111
+    );
+
+    padding: 30px 22px;
+
+    text-align: center;
+
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 16px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(212, 175, 55, 0.08);
+
+    animation: fadeIn 0.5s ease;
+}
+
+/* Profile Image */
+.profile-image {
+    width: 115px;
+    height: 115px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    margin-bottom: 18px;
+
+    border: 3px solid var(--gold);
+
+    padding: 3px;
+
+    background: #111;
+
+    box-shadow:
+        0 0 20px rgba(212, 175, 55, 0.2);
+}
+
+/* Profile Name */
+.profile-card h2 {
+    color: var(--light-gold);
+
+    font-size: 23px;
+    font-weight: 600;
+
+    margin-bottom: 10px;
+}
+
+/* Profile Bio */
+.profile-card p {
+    color: var(--text-gray);
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    margin-bottom: 20px;
+}
+
+/* Success Message */
+.success-message {
+    display: inline-block;
+
+    background: rgba(212, 175, 55, 0.12);
+
+    color: var(--light-gold);
+
+    border: 1px solid rgba(212, 175, 55, 0.4);
+
+    padding: 8px 15px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* Error Messages */
+#result[style*="color: red"] {
+    color: #ff6b6b !important;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Smooth Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px 14px;
+    }
+
+    .container {
+        padding: 28px 20px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+    }
+
+    .profile-card {
+        padding: 25px 15px;
+    }
+
+    .profile-image {
+        width: 100px;
+        height: 100px;
+    }
+
+    .profile-card h2 {
+        font-size: 20px;
+    }
+}
