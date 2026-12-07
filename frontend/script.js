@@ -19,10 +19,8 @@ profileForm.addEventListener("submit", async function (event) {
 
     // STEP 2: Input Validation
     if (!name || !bio || !imageUrl) {
-
         showMessage("Please fill all fields!", "error");
         return;
-
     }
 
     // STEP 3: Image URL Validation
@@ -51,6 +49,11 @@ profileForm.addEventListener("submit", async function (event) {
     // STEP 4: Loading State
     const button = profileForm.querySelector('button[type="submit"]');
 
+    if (!button) {
+        showMessage("Submit button not found!", "error");
+        return;
+    }
+
     button.disabled = true;
     button.textContent = "Generating...";
 
@@ -74,7 +77,7 @@ profileForm.addEventListener("submit", async function (event) {
         // Read Backend Response
         const data = await response.json();
 
-        // Check Response
+        // Check Backend Response
         if (!response.ok) {
 
             throw new Error(
@@ -88,13 +91,13 @@ profileForm.addEventListener("submit", async function (event) {
 
             displayProfile(data.profile);
 
+            console.log("Backend Response:", data);
+
         } else {
 
             throw new Error("Invalid response from backend");
 
         }
-
-        console.log("Backend Response:", data);
 
     } catch (error) {
 
@@ -110,7 +113,10 @@ profileForm.addEventListener("submit", async function (event) {
 
         } else {
 
-            showMessage("Error: " + error.message, "error");
+            showMessage(
+                "Error: " + error.message,
+                "error"
+            );
 
         }
 
